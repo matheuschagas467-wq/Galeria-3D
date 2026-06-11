@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeria 3D — Arte Procedural</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-ring" aria-hidden="true"></div>
+      <p class="loading-title">Galeria 3D</p>
+      <p class="loading-sub" id="loading-msg">Iniciando WebGL…</p>
+      <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- HUD top bar -->
+  <header class="hud-bar" id="hud-bar" aria-label="Barra de navegação da galeria">
+    <div class="hud-left">
+      <span class="hud-logo">◈ Galeria 3D</span>
+    </div>
+    <nav class="hud-works" id="hud-works" aria-label="Obras disponíveis">
+      <!-- Injected by JS -->
+    </nav>
+    <div class="hud-right">
+      <button class="hud-btn" id="btn-tour"    title="Tour automático (T)">Tour</button>
+      <button class="hud-btn" id="btn-postfx"  title="Pós-processamento (P)">FX</button>
+      <button class="hud-btn" id="btn-grid"    title="Ver todas as obras (G)">Grade</button>
+    </div>
+  </header>
+
+  <!-- Info panel (right) -->
+  <aside class="info-panel" id="info-panel" aria-label="Informações da obra">
+    <button class="info-close" id="info-close" aria-label="Fechar painel">✕</button>
+    <div class="info-num"  id="info-num">01</div>
+    <h2 class="info-title" id="info-title">—</h2>
+    <p  class="info-tech"  id="info-tech">—</p>
+    <p  class="info-desc"  id="info-desc">—</p>
+    <div class="info-controls">
+      <p class="ctrl-label">Controles</p>
+      <div class="ctrl-row"><kbd>Arrastar</kbd><span>Orbitar câmera</span></div>
+      <div class="ctrl-row"><kbd>Scroll</kbd><span>Zoom</span></div>
+      <div class="ctrl-row"><kbd>1–5</kbd><span>Trocar obra</span></div>
+      <div class="ctrl-row"><kbd>T</kbd><span>Tour automático</span></div>
+      <div class="ctrl-row"><kbd>P</kbd><span>Bloom / FX</span></div>
+      <div class="ctrl-row"><kbd>G</kbd><span>Ver grade</span></div>
+    </div>
+    <div class="info-sliders" id="info-sliders"><!-- dynamic --></div>
+  </aside>
+
+  <!-- Hint overlay (center bottom) -->
+  <div class="hint" id="hint" aria-live="polite">Clique numa obra para explorar</div>
+
+  <!-- Grid overlay -->
+  <div class="grid-overlay" id="grid-overlay" aria-label="Grade de obras" role="dialog" aria-modal="true" style="display:none">
+    <button class="grid-close" id="grid-close" aria-label="Fechar grade">✕</button>
+    <h2 class="grid-title">Todas as obras</h2>
+    <div class="grid-items" id="grid-items"><!-- injected --></div>
+  </div>
+
+  <!-- Canvas -->
+  <canvas id="canvas" aria-label="Cena 3D interativa com obras de arte procedural"></canvas>
+
+  <!-- Three.js r128 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- OrbitControls inline (r128 compatible) -->
+  <script src="orbit.js"></script>
+
+  <script src="shaders.js"></script>
+  <script src="works.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
